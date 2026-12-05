@@ -21,6 +21,31 @@ export const OBMMI_SERIES: Record<string, ObmmiSeriesConfig> = {
   usda30:       { id: 'OBMMIUSDA30YF',  label: '30-Year Fixed USDA',       description: 'USDA-guaranteed rural loans' },
 };
 
+/** 30-year conforming bands by LTV and FICO, as published by Optimal Blue on FRED. */
+export const OBMMI_LTV_BANDS = [
+  { key: 'le80', label: '20% or more down', short: '≤ 80% LTV', code: 'LVLE80' },
+  { key: 'gt80', label: 'Less than 20% down', short: '> 80% LTV', code: 'LVGT80' },
+] as const;
+
+export const OBMMI_FICO_BANDS = [
+  { key: 'lt680', label: 'Under 680', code: 'FLT680' },
+  { key: '680_699', label: '680–699', code: 'FB680A699' },
+  { key: '700_719', label: '700–719', code: 'FB700A719' },
+  { key: '720_739', label: '720–739', code: 'FB720A739' },
+  { key: 'ge740', label: '740+', code: 'FGE740' },
+] as const;
+
+export type ObmmiLtvKey = (typeof OBMMI_LTV_BANDS)[number]['key'];
+export type ObmmiFicoKey = (typeof OBMMI_FICO_BANDS)[number]['key'];
+
+export function bandSeriesId(ltvCode: string, ficoCode: string): string {
+  return `OBMMIC30YF${ltvCode}${ficoCode}`;
+}
+
+export const OBMMI_BAND_SERIES_IDS: string[] = OBMMI_LTV_BANDS.flatMap((l) =>
+  OBMMI_FICO_BANDS.map((f) => bandSeriesId(l.code, f.code)),
+);
+
 /** Daily series: hide a row if its latest value is older than this (covers long holiday weekends). */
 export const OBMMI_STALE_AFTER_DAYS = 10;
 
@@ -40,8 +65,19 @@ export type ObmmiRow = {
   previousDate: string;
 };
 
+export type ObmmiBand = {
+  ltv: ObmmiLtvKey;
+  fico: ObmmiFicoKey;
+  seriesId: string;
+  rate: string;
+  change: string;
+  observationDate: string;
+};
+
 export type ObmmiPayload = {
   rows: ObmmiRow[];
+  /** 30-year conforming by LTV × FICO band. Empty when FRED has none fresh. */
+  bands: ObmmiBand[];
   observationDate: string | null;
   source: string;
   sourceUrl: string;
@@ -91,6 +127,26 @@ export function buildObmmiPayload(
     });
   }
 
+  const bands: ObmmiBand[] = [];
+  for (const l of OBMMI_LTV_BANDS) {
+    for (const f of OBMMI_FICO_BANDS) {
+      const seriesId = bandSeriesId(l.code, f.code);
+      const points = seriesData[seriesId];
+      if (!points?.length) continue;
+      const latest = points[points.length - 1];
+      if (isStale(latest.date, now)) continue;
+      const prev = points.length > 1 ? points[points.length - 2] : latest;
+      bands.push({
+        ltv: l.key,
+        fico: f.key,
+        seriesId,
+        rate: latest.value.toFixed(3),
+        change: (Math.round((latest.value - prev.value) * 1000) / 1000).toFixed(3),
+        observationDate: latest.date,
+      });
+    }
+  }
+
   const observationDate = rows.reduce<string | null>(
     (max, r) => (max === null || r.observationDate > max ? r.observationDate : max),
     null,
@@ -98,6 +154,7 @@ export function buildObmmiPayload(
 
   return {
     rows,
+    bands,
     observationDate,
     source: 'Optimal Blue Mortgage Market Indices via FRED',
     sourceUrl: 'https://fred.stlouisfed.org/release?rid=473',
@@ -123,9 +180,9 @@ export async function fetchObmmiSeries(seriesId: string, apiKey: string): Promis
 }
 
 export async function fetchAllObmmi(apiKey: string, now = new Date()): Promise<ObmmiPayload> {
-  const entries = Object.values(OBMMI_SERIES);
-  const results = await Promise.all(entries.map((cfg) => fetchObmmiSeries(cfg.id, apiKey)));
+  const ids = [...Object.values(OBMMI_SERIES).map((cfg) => cfg.id), ...OBMMI_BAND_SERIES_IDS];
+  const results = await Promise.all(ids.map((id) => fetchObmmiSeries(id, apiKey)));
   const seriesData: Record<string, ObmmiPoint[] | null> = {};
-  entries.forEach((cfg, i) => { seriesData[cfg.id] = results[i]; });
+  ids.forEach((id, i) => { seriesData[id] = results[i]; });
   return buildObmmiPayload(seriesData, now);
 }

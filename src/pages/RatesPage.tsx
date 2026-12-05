@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import ObmmiBandPicker, { type ObmmiBand } from '../components/rates/ObmmiBandPicker';
 import { ArrowRight, Info, TrendingDown, TrendingUp, Clock, Shield, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 
 interface RateRow {
@@ -29,6 +30,7 @@ interface ObmmiRow {
 
 interface ObmmiPayload {
   rows: ObmmiRow[];
+  bands?: ObmmiBand[];
   observationDate: string | null;
   source: string;
   sourceUrl: string;
@@ -183,6 +185,15 @@ export default function RatesPage() {
                       );
                     })}
                   </div>
+                  {obmmi.bands && obmmi.bands.length > 0 && (
+                    <div className="mt-8">
+                      <ObmmiBandPicker
+                        bands={obmmi.bands}
+                        averageRate={obmmi.rows.find((r) => r.seriesId === 'OBMMIC30YF')?.rate}
+                        formatDate={fmtObservationDate}
+                      />
+                    </div>
+                  )}
                   <p className="text-[11px] text-gray-500 mt-4 px-1">{obmmi.disclaimer}</p>
                   <div className="flex items-center gap-2 text-xs text-gray-400 mt-2 px-1">
                     <Shield className="w-3.5 h-3.5" />
