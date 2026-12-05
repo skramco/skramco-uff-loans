@@ -1,0 +1,131 @@
+/**
+ * Optimal Blue Mortgage Market Indices (OBMMI) via FRED.
+ * Shared by the /api/rates Netlify function and the Vite dev middleware.
+ *
+ * OBMMI series are daily (business days) and reflect locked rates from
+ * Optimal Blue's pricing engine. They are national averages, not UFF quotes.
+ */
+
+export type ObmmiSeriesConfig = {
+  id: string;
+  label: string;
+  description: string;
+};
+
+export const OBMMI_SERIES: Record<string, ObmmiSeriesConfig> = {
+  conforming30: { id: 'OBMMIC30YF',     label: '30-Year Fixed Conforming', description: 'Conventional loans within conforming limits' },
+  conforming15: { id: 'OBMMIC15YF',     label: '15-Year Fixed Conforming', description: 'Conventional loans within conforming limits' },
+  jumbo30:      { id: 'OBMMIJUMBO30YF', label: '30-Year Fixed Jumbo',      description: 'Loans above conforming limits' },
+  fha30:        { id: 'OBMMIFHA30YF',   label: '30-Year Fixed FHA',        description: 'FHA-insured loans' },
+  va30:         { id: 'OBMMIVA30YF',    label: '30-Year Fixed VA',         description: 'VA-guaranteed loans' },
+  usda30:       { id: 'OBMMIUSDA30YF',  label: '30-Year Fixed USDA',       description: 'USDA-guaranteed rural loans' },
+};
+
+/** Daily series: hide a row if its latest value is older than this (covers long holiday weekends). */
+export const OBMMI_STALE_AFTER_DAYS = 10;
+
+/** Enough rows to find two real values when FRED returns "." for holidays. */
+export const OBMMI_FETCH_LIMIT = 10;
+
+export type ObmmiPoint = { date: string; value: number };
+
+export type ObmmiRow = {
+  key: string;
+  seriesId: string;
+  product: string;
+  description: string;
+  rate: string;
+  change: string;
+  observationDate: string;
+  previousDate: string;
+};
+
+export type ObmmiPayload = {
+  rows: ObmmiRow[];
+  observationDate: string | null;
+  source: string;
+  sourceUrl: string;
+  disclaimer: string;
+};
+
+/** Parse raw FRED observations (any order) into ascending numeric points, dropping "." placeholders. */
+export function parseFredObservations(
+  observations: { date: string; value: string }[] | null | undefined,
+): ObmmiPoint[] {
+  if (!observations?.length) return [];
+  return observations
+    .filter((o) => o.value !== '.')
+    .map((o) => ({ date: o.date, value: parseFloat(o.value) }))
+    .filter((o) => !Number.isNaN(o.value))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function isStale(dateStr: string, now: Date): boolean {
+  const obs = new Date(`${dateStr}T12:00:00Z`);
+  return (now.getTime() - obs.getTime()) / 86_400_000 > OBMMI_STALE_AFTER_DAYS;
+}
+
+export function buildObmmiPayload(
+  seriesData: Record<string, ObmmiPoint[] | null | undefined>,
+  now = new Date(),
+): ObmmiPayload {
+  const rows: ObmmiRow[] = [];
+
+  for (const [key, cfg] of Object.entries(OBMMI_SERIES)) {
+    const points = seriesData[cfg.id];
+    if (!points?.length) continue;
+    const latest = points[points.length - 1];
+    if (isStale(latest.date, now)) continue;
+    const prev = points.length > 1 ? points[points.length - 2] : latest;
+    const change = Math.round((latest.value - prev.value) * 1000) / 1000;
+
+    rows.push({
+      key,
+      seriesId: cfg.id,
+      product: cfg.label,
+      description: cfg.description,
+      rate: latest.value.toFixed(3),
+      change: change.toFixed(3),
+      observationDate: latest.date,
+      previousDate: prev.date,
+    });
+  }
+
+  const observationDate = rows.reduce<string | null>(
+    (max, r) => (max === null || r.observationDate > max ? r.observationDate : max),
+    null,
+  );
+
+  return {
+    rows,
+    observationDate,
+    source: 'Optimal Blue Mortgage Market Indices via FRED',
+    sourceUrl: 'https://fred.stlouisfed.org/release?rid=473',
+    disclaimer:
+      'OBMMI figures are national daily averages of rates locked through the Optimal Blue pricing engine. They are not offers, locks, or United Fidelity Funding rate quotes.',
+  };
+}
+
+/** Fetch one OBMMI series from FRED. Server-side only: the API key must never reach the browser. */
+export async function fetchObmmiSeries(seriesId: string, apiKey: string): Promise<ObmmiPoint[] | null> {
+  const url =
+    `https://api.stlouisfed.org/fred/series/observations?series_id=${encodeURIComponent(seriesId)}` +
+    `&api_key=${encodeURIComponent(apiKey)}&file_type=json&sort_order=desc&limit=${OBMMI_FETCH_LIMIT}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = (await res.json()) as { observations?: { date: string; value: string }[] };
+    const points = parseFredObservations(data.observations);
+    return points.length ? points : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchAllObmmi(apiKey: string, now = new Date()): Promise<ObmmiPayload> {
+  const entries = Object.values(OBMMI_SERIES);
+  const results = await Promise.all(entries.map((cfg) => fetchObmmiSeries(cfg.id, apiKey)));
+  const seriesData: Record<string, ObmmiPoint[] | null> = {};
+  entries.forEach((cfg, i) => { seriesData[cfg.id] = results[i]; });
+  return buildObmmiPayload(seriesData, now);
+}
