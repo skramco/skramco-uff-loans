@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { clearBorrowerSessionToken } from '../services/vestaService';
 
 interface BorrowerSession {
   loanNumber: string;
@@ -38,6 +39,7 @@ export function BorrowerSessionProvider({ children }: { children: React.ReactNod
   }
 
   function logout() {
+    clearBorrowerSessionToken();
     setSession(null);
   }
 
