@@ -4,13 +4,35 @@ import type { VestaLoanPayload } from '../types';
 
 const FUNCTIONS_BASE = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1`;
 
+/** Signed, short-lived session for loan-number sign-in; the server binds it to one loan. */
+const BORROWER_SESSION_TOKEN_KEY = 'borrowerSessionToken';
+
+export function clearBorrowerSessionToken() {
+  try {
+    sessionStorage.removeItem(BORROWER_SESSION_TOKEN_KEY);
+  } catch {
+    // sessionStorage unavailable
+  }
+}
+
+function getBorrowerSessionToken(): string | null {
+  try {
+    return sessionStorage.getItem(BORROWER_SESSION_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
 async function getAuthHeaders(): Promise<Record<string, string>> {
   const { data: { session } } = await supabase.auth.getSession();
-  return {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     'Authorization': `Bearer ${session?.access_token || import.meta.env.VITE_SUPABASE_ANON_KEY}`,
     'apikey': import.meta.env.VITE_SUPABASE_ANON_KEY,
   };
+  const borrowerSession = getBorrowerSessionToken();
+  if (borrowerSession) headers['X-Borrower-Session'] = borrowerSession;
+  return headers;
 }
 
 export interface BorrowerLoginResult {
@@ -67,6 +89,14 @@ export async function borrowerLogin(
         originatorEmail: data.originatorEmail || null,
         zipMismatch: data.zipMismatch || false,
       };
+    }
+
+    if (data.sessionToken) {
+      try {
+        sessionStorage.setItem(BORROWER_SESSION_TOKEN_KEY, data.sessionToken);
+      } catch {
+        // sessionStorage unavailable
+      }
     }
 
     return {

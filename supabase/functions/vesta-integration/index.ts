@@ -1,15 +1,11 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import {
-  buildVestaCreateLoanHttpBody,
-  postCreateLoan,
-} from "../_shared/vestaCreateLoan.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
   "Access-Control-Allow-Headers":
-    "Content-Type, Authorization, X-Client-Info, Apikey",
+    "Content-Type, Authorization, X-Client-Info, Apikey, X-Borrower-Session",
 };
 
 interface VestaConfig {
@@ -74,8 +70,112 @@ function jsonResponse(data: unknown, status = 200) {
   });
 }
 
+const GENERIC_ERROR =
+  "We couldn't complete that request. Please try again or contact your loan officer.";
+
+/** Upstream (LOS) error text, URLs and exception messages stay in the logs, never in the response. */
+const INTERNAL_DETAIL = /Vesta|Server error|Response:|\[URL:|connection error/i;
+
 function errorResponse(message: string, status = 400) {
+  if (status >= 500 || INTERNAL_DETAIL.test(message)) {
+    console.error(`vesta-integration ${status}: ${message}`);
+    return jsonResponse({ error: true, message: GENERIC_ERROR }, status);
+  }
   return jsonResponse({ error: true, message }, status);
+}
+
+// ── Caller authorization ─────────────────────────────────────────────
+// Loan-number borrowers get a signed, short-lived session bound to one LOS
+// loan id after borrowerLogin. Email borrowers send their Supabase JWT and
+// must own a `loans` row for the requested id.
+
+const SESSION_TTL_SECONDS = 60 * 60;
+const encoder = new TextEncoder();
+
+function b64url(bytes: Uint8Array): string {
+  return btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+function b64urlDecode(text: string): Uint8Array<ArrayBuffer> {
+  const padded = text.replace(/-/g, "+").replace(/_/g, "/") +
+    "=".repeat((4 - (text.length % 4)) % 4);
+  return Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
+}
+
+async function sessionKey(): Promise<CryptoKey | null> {
+  // A dedicated secret is preferred; the service-role key (server-only, always
+  // present in Supabase functions) keeps sign-in working until one is set.
+  const secret = Deno.env.get("BORROWER_SESSION_SECRET") ||
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!secret || secret.length < 32) return null;
+  return crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"],
+  );
+}
+
+async function signBorrowerSession(vestaLoanId: string): Promise<string | null> {
+  const key = await sessionKey();
+  if (!key) return null;
+  const payload = b64url(encoder.encode(JSON.stringify({
+    vid: vestaLoanId,
+    exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+  })));
+  const sig = new Uint8Array(
+    await crypto.subtle.sign("HMAC", key, encoder.encode(payload)),
+  );
+  return `${payload}.${b64url(sig)}`;
+}
+
+async function borrowerSessionLoanId(token: string | null): Promise<string | null> {
+  if (!token) return null;
+  const key = await sessionKey();
+  const [payload, sig] = token.split(".");
+  if (!key || !payload || !sig) return null;
+  try {
+    const valid = await crypto.subtle.verify(
+      "HMAC",
+      key,
+      b64urlDecode(sig),
+      encoder.encode(payload),
+    );
+    if (!valid) return null;
+    const claims = JSON.parse(new TextDecoder().decode(b64urlDecode(payload)));
+    if (typeof claims.exp !== "number" || claims.exp < Date.now() / 1000) return null;
+    return typeof claims.vid === "string" ? claims.vid : null;
+  } catch {
+    return null;
+  }
+}
+
+async function userOwnsLoan(req: Request, vestaLoanId: string): Promise<boolean> {
+  const jwt = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  if (!jwt) return false;
+  const admin = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+  const { data: userData, error } = await admin.auth.getUser(jwt);
+  if (error || !userData?.user) return false;
+  const { data } = await admin
+    .from("loans")
+    .select("id")
+    .eq("borrower_id", userData.user.id)
+    .eq("vesta_loan_id", vestaLoanId)
+    .limit(1);
+  return !!data?.length;
+}
+
+async function canAccessLoan(req: Request, vestaLoanId: string): Promise<boolean> {
+  const sessionLoanId = await borrowerSessionLoanId(req.headers.get("X-Borrower-Session"));
+  if (sessionLoanId && sessionLoanId === vestaLoanId) return true;
+  return userOwnsLoan(req, vestaLoanId);
 }
 
 /** apiUrl is typically .../api/v1 — loan collection is /loans not /api/loans */
@@ -87,81 +187,9 @@ function vestaLoanItemUrl(apiUrl: string, vestaLoanId: string): string {
   return `${apiUrl.replace(/\/+$/, "")}/loans/${encodeURIComponent(vestaLoanId)}`;
 }
 
-async function handleCreateLoan(config: VestaConfig, payload: any) {
-  if (!config.apiUrl || !config.apiKey) {
-    return jsonResponse({
-      vestaLoanId: null,
-      message:
-        "Vesta integration not configured. Loan saved locally.",
-    });
-  }
-
-  try {
-    const result = await postCreateLoan(config, payload as Record<string, unknown>);
-
-    if (!result.ok) {
-      return errorResponse(
-        `Vesta API error: ${result.body}`,
-        result.status >= 400 ? result.status : 502
-      );
-    }
-
-    return jsonResponse({
-      vestaLoanId: result.vestaId,
-      vestaLoanNumber: result.vestaLoanNumber,
-      message: "Loan created in Vesta successfully",
-    });
-  } catch (err: any) {
-    return errorResponse(`Vesta connection error: ${err.message}`, 502);
-  }
-}
-
-async function handleUpdateLoan(
-  config: VestaConfig,
-  vestaLoanId: string,
-  payload: any
-) {
-  if (!config.apiUrl || !config.apiKey) {
-    return jsonResponse({
-      success: true,
-      message:
-        "Vesta integration not configured. Update saved locally only.",
-    });
-  }
-
-  try {
-    const httpBody = buildVestaCreateLoanHttpBody(
-      (payload ?? {}) as Record<string, unknown>
-    );
-    const response = await fetch(
-      vestaLoanItemUrl(config.apiUrl, vestaLoanId),
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Token ${config.apiKey}`,
-          "x-Api-Version": config.apiVersion,
-        },
-        body: JSON.stringify(httpBody),
-      }
-    );
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      return errorResponse(
-        `Vesta API error: ${errorText}`,
-        response.status
-      );
-    }
-
-    return jsonResponse({
-      success: true,
-      message: "Loan updated in Vesta",
-    });
-  } catch (err: any) {
-    return errorResponse(`Vesta connection error: ${err.message}`, 502);
-  }
-}
+/** Same answer for "no such loan" and "details don't match", so loan numbers can't be enumerated. */
+const LOGIN_MISMATCH =
+  "Sorry, we couldn't verify that loan. Check the loan number and details and try again, or contact your loan officer.";
 
 async function handleBorrowerLogin(
   config: VestaConfig,
@@ -197,10 +225,7 @@ async function handleBorrowerLogin(
 
     if (!lookupResponse.ok) {
       if (lookupResponse.status === 404) {
-        return errorResponse(
-          "Sorry, we could not find a loan with that number. Please check the number and try again.",
-          404
-        );
+        return errorResponse(LOGIN_MISMATCH, 401);
       }
       const errorText = await lookupResponse.text();
       return errorResponse(
@@ -242,9 +267,6 @@ async function handleBorrowerLogin(
 
     const loan = await loanResponse.json();
 
-    const originatorEmail = loan?.loanOriginator?.email || "";
-    const originatorFullName = loan?.loanOriginator?.fullName || "";
-
     let zipMatched = false;
     let phoneMatched = false;
 
@@ -272,21 +294,18 @@ async function handleBorrowerLogin(
     }
 
     if (!zipMatched && !phoneMatched) {
-      return jsonResponse(
-        {
-          error: true,
-          zipMismatch: true,
-          message: `Sorry, the information you provided does not match our records. Please try again or contact your loan officer${originatorFullName ? ` ${originatorFullName}` : ""} via email at ${originatorEmail}`,
-          originatorEmail,
-          originatorFullName,
-        },
-        401
-      );
+      return errorResponse(LOGIN_MISMATCH, 401);
+    }
+
+    const sessionToken = await signBorrowerSession(String(loanId));
+    if (!sessionToken) {
+      return errorResponse("Server error: no borrower session signing secret", 503);
     }
 
     return jsonResponse({
       success: true,
       loan,
+      sessionToken,
     });
   } catch (err: any) {
     return errorResponse(`Vesta connection error: ${err.message}`, 502);
@@ -697,8 +716,17 @@ Deno.serve(async (req: Request) => {
   try {
     const body = await req.json();
     const config = await getVestaConfig();
-    const { action, vestaLoanId, payload, loanNumber, zipCode, phoneLast4 } =
-      body;
+    const { action, vestaLoanId, loanNumber, zipCode, phoneLast4 } = body;
+
+    // Every action except borrowerLogin reads or writes one loan: the caller must be allowed that loan.
+    if (action !== "borrowerLogin") {
+      const targetLoanId = action === "fetchConditions" || action === "createLoanNote"
+        ? body.loanId
+        : vestaLoanId;
+      if (!targetLoanId || !(await canAccessLoan(req, String(targetLoanId)))) {
+        return errorResponse("Please sign in again to continue.", 401);
+      }
+    }
 
     switch (action) {
       case "borrowerLogin":
@@ -711,11 +739,6 @@ Deno.serve(async (req: Request) => {
           zipCode,
           phoneLast4
         );
-      case "createLoan":
-        return await handleCreateLoan(config, payload);
-      case "updateLoan":
-        if (!vestaLoanId) return errorResponse("vestaLoanId is required");
-        return await handleUpdateLoan(config, vestaLoanId, payload);
       case "fetchConditions":
         if (!body.loanId) return errorResponse("loanId is required");
         return await handleFetchConditions(
