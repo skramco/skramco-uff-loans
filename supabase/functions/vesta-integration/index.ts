@@ -106,7 +106,10 @@ function b64urlDecode(text: string): Uint8Array<ArrayBuffer> {
 }
 
 async function sessionKey(): Promise<CryptoKey | null> {
-  const secret = Deno.env.get("BORROWER_SESSION_SECRET");
+  // A dedicated secret is preferred; the service-role key (server-only, always
+  // present in Supabase functions) keeps sign-in working until one is set.
+  const secret = Deno.env.get("BORROWER_SESSION_SECRET") ||
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!secret || secret.length < 32) return null;
   return crypto.subtle.importKey(
     "raw",
@@ -296,7 +299,7 @@ async function handleBorrowerLogin(
 
     const sessionToken = await signBorrowerSession(String(loanId));
     if (!sessionToken) {
-      return errorResponse("Server error: BORROWER_SESSION_SECRET is not set", 503);
+      return errorResponse("Server error: no borrower session signing secret", 503);
     }
 
     return jsonResponse({
