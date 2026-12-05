@@ -5,6 +5,7 @@ import {
   CORS_HEADERS as rateFlowSummaryCors,
 } from './netlify/_shared/sendRateFlowSummaryResend';
 import { buildRatesPayload, type FredObservation } from './netlify/functions/_shared/buildFredRatesPayload';
+import { fetchAllObmmi } from './netlify/functions/_shared/buildObmmiPayload';
 
 // Shared FRED fetch helper for local dev proxies
 async function fetchFred(seriesId: string, apiKey: string, limit = 2) {
@@ -87,10 +88,11 @@ export default defineConfig(({ mode }) => {
                 return { current: last.value, previous: prev.value, date: last.date };
               };
 
-              const [d30, d15, d5] = await Promise.all([
+              const [d30, d15, d5, obmmi] = await Promise.all([
                 fetchFred('MORTGAGE30US', apiKey),
                 fetchFred('MORTGAGE15US', apiKey),
                 fetchFred('MORTGAGE5US', apiKey),
+                fetchAllObmmi(apiKey),
               ]);
 
               const fetchedAt = new Date().toISOString();
@@ -110,7 +112,7 @@ export default defineConfig(({ mode }) => {
               }
 
               res.writeHead(200, { 'Content-Type': 'application/json' });
-              res.end(JSON.stringify(payload));
+              res.end(JSON.stringify({ ...payload, obmmi }));
             } catch (err: any) { res.writeHead(500, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: err.message || 'Internal error' })); }
           });
 

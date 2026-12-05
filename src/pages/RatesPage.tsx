@@ -16,8 +16,28 @@ interface RateRow {
   publishedAt: string;
 }
 
+interface ObmmiRow {
+  key: string;
+  seriesId: string;
+  product: string;
+  description: string;
+  rate: string;
+  change: string;
+  observationDate: string;
+  previousDate: string;
+}
+
+interface ObmmiPayload {
+  rows: ObmmiRow[];
+  observationDate: string | null;
+  source: string;
+  sourceUrl: string;
+  disclaimer: string;
+}
+
 interface RatePayload {
   rates: RateRow[];
+  obmmi?: ObmmiPayload;
   assumptions: {
     loanAmount: number;
     homePrice: number;
@@ -71,6 +91,8 @@ export default function RatesPage() {
     ? new Date(data.observationDate + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
     : null;
   const lastPublishedLabel = observationLabel;
+  const obmmi = data?.obmmi && data.obmmi.rows.length > 0 ? data.obmmi : null;
+  const obmmiLabel = fmtObservationDate(obmmi?.observationDate ?? undefined);
 
   return (
     <div className="pt-20">
@@ -80,14 +102,16 @@ export default function RatesPage() {
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-extrabold mb-5 leading-[1.1]">National mortgage rate benchmarks</h1>
             <p className="text-xl text-gray-300 mb-4">
-              Survey and illustrative figures from the Freddie Mac Primary Mortgage Market Survey — not United Fidelity Funding quotes. Your rate depends on your unique financial profile.
+              Daily Optimal Blue market indices and the weekly Freddie Mac Primary Mortgage Market Survey, side by side. These are national benchmarks, not United Fidelity Funding quotes. Your rate depends on your unique financial profile.
             </p>
             <div className="flex items-center gap-2 text-sm text-gray-400">
               <Clock className="w-4 h-4" />
               <span>
-                {observationLabel
-                  ? `PMMS data as of ${observationLabel}`
-                  : `Last updated: ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`}
+                {obmmiLabel && observationLabel
+                  ? `Daily indices as of ${obmmiLabel} · PMMS as of ${observationLabel}`
+                  : observationLabel
+                    ? `PMMS data as of ${observationLabel}`
+                    : `Last updated: ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`}
               </span>
             </div>
           </div>
@@ -100,7 +124,7 @@ export default function RatesPage() {
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20">
               <Loader2 className="w-10 h-10 text-red-600 animate-spin mb-4" />
-              <p className="text-gray-500">Loading current rates from FRED...</p>
+              <p className="text-gray-500">Loading current rates...</p>
             </div>
           ) : error ? (
             <div className="flex flex-col items-center justify-center py-20">
@@ -116,6 +140,68 @@ export default function RatesPage() {
             </div>
           ) : data ? (
             <>
+              {obmmi && (
+                <div className="mb-14">
+                  <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 mb-5">
+                    <div>
+                      <h2 className="text-2xl font-bold text-gray-900">Daily market rates by loan type</h2>
+                      <p className="text-sm text-gray-600 mt-1">
+                        Average rates locked nationwide through the Optimal Blue pricing engine, updated each business day.
+                      </p>
+                    </div>
+                    {obmmiLabel && (
+                      <span className="text-xs text-gray-500 whitespace-nowrap">As of {obmmiLabel}</span>
+                    )}
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {obmmi.rows.map((r) => {
+                      const changeNum = parseFloat(r.change);
+                      return (
+                        <div key={r.key} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <p className="text-sm font-semibold text-gray-900">{r.product}</p>
+                              <p className="text-xs text-gray-500 mt-0.5">{r.description}</p>
+                            </div>
+                            <span
+                              title={`Change since ${fmtObservationDate(r.previousDate) ?? 'prior day'}`}
+                              className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap ${
+                                changeNum < 0 ? 'bg-green-50 text-green-700' :
+                                changeNum > 0 ? 'bg-red-50 text-red-700' :
+                                'bg-gray-100 text-gray-500'
+                              }`}
+                            >
+                              {changeNum < 0 ? <TrendingDown className="w-3 h-3" /> : changeNum > 0 ? <TrendingUp className="w-3 h-3" /> : null}
+                              {changeNum > 0 ? '+' : ''}{r.change}%
+                            </span>
+                          </div>
+                          <p className="mt-4 text-3xl font-extrabold text-gray-900">{r.rate}%</p>
+                          <p className="mt-1 text-[11px] text-gray-400">
+                            {fmtObservationDate(r.observationDate)} · FRED {r.seriesId}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <p className="text-[11px] text-gray-500 mt-4 px-1">{obmmi.disclaimer}</p>
+                  <div className="flex items-center gap-2 text-xs text-gray-400 mt-2 px-1">
+                    <Shield className="w-3.5 h-3.5" />
+                    <span>
+                      Source:{' '}
+                      <a href={obmmi.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">
+                        {obmmi.source}
+                      </a>
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              <div className="mb-5">
+                <h2 className="text-2xl font-bold text-gray-900">Weekly survey benchmarks</h2>
+                <p className="text-sm text-gray-600 mt-1">
+                  Freddie Mac PMMS averages with estimated payments and APR for a sample loan.
+                </p>
+              </div>
               <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm mb-8">
                 <div className="overflow-x-auto">
                   <table className="w-full">

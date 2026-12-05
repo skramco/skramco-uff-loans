@@ -1,5 +1,6 @@
 import type { Context, Config } from "@netlify/functions";
 import { buildRatesPayload, type FredObservation } from "./_shared/buildFredRatesPayload";
+import { fetchAllObmmi } from "./_shared/buildObmmiPayload";
 
 async function fetchFredSeries(seriesId: string, apiKey: string): Promise<FredObservation | null> {
   const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${seriesId}&api_key=${apiKey}&file_type=json&sort_order=desc&limit=2`;
@@ -26,10 +27,11 @@ export default async (_req: Request, _context: Context) => {
   }
 
   try {
-    const [m30, m15, m5] = await Promise.all([
+    const [m30, m15, m5, obmmi] = await Promise.all([
       fetchFredSeries("MORTGAGE30US", apiKey),
       fetchFredSeries("MORTGAGE15US", apiKey),
       fetchFredSeries("MORTGAGE5US", apiKey),
+      fetchAllObmmi(apiKey),
     ]);
 
     const fetchedAt = new Date().toISOString();
@@ -49,7 +51,7 @@ export default async (_req: Request, _context: Context) => {
       });
     }
 
-    return new Response(JSON.stringify(payload), {
+    return new Response(JSON.stringify({ ...payload, obmmi }), {
       status: 200,
       headers: {
         "Content-Type": "application/json",
