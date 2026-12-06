@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  OBMMI_BAND_SERIES_IDS,
   buildObmmiPayload,
   parseFredObservations,
 } from '../../netlify/functions/_shared/buildObmmiPayload';
@@ -42,5 +43,37 @@ describe('buildObmmiPayload', () => {
       previousDate: '2026-12-03',
     });
     expect(payload.observationDate).toBe('2026-12-04');
+  });
+});
+
+describe('LTV/FICO bands', () => {
+  it('covers the 10 published 30-year conforming band series', () => {
+    expect(OBMMI_BAND_SERIES_IDS).toHaveLength(10);
+    expect(OBMMI_BAND_SERIES_IDS).toContain('OBMMIC30YFLVLE80FGE740');
+    expect(OBMMI_BAND_SERIES_IDS).toContain('OBMMIC30YFLVGT80FB720A739');
+    expect(OBMMI_BAND_SERIES_IDS).toContain('OBMMIC30YFLVLE80FLT680');
+  });
+
+  it('builds band rows keyed by LTV and FICO', () => {
+    const payload = buildObmmiPayload(
+      {
+        OBMMIC30YFLVLE80FGE740: [
+          { date: '2026-12-03', value: 6.1 },
+          { date: '2026-12-04', value: 6.05 },
+        ],
+        OBMMIC30YFLVGT80FLT680: [{ date: '2026-11-01', value: 7.0 }],
+      },
+      now,
+    );
+    expect(payload.bands).toEqual([
+      {
+        ltv: 'le80',
+        fico: 'ge740',
+        seriesId: 'OBMMIC30YFLVLE80FGE740',
+        rate: '6.050',
+        change: '-0.050',
+        observationDate: '2026-12-04',
+      },
+    ]);
   });
 });
