@@ -55,7 +55,7 @@ export default function Footer() {
               </a>
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-brand-400 mt-0.5" />
-                <span>1300 NW Briarcliff Pkwy #275<br />Kansas City, MO 64116</span>
+                <span>1300 NW Briarcliff Pkwy #275<br />Kansas City, MO 64150</span>
               </div>
             </div>
           </div>
@@ -119,7 +119,7 @@ export default function Footer() {
 
           <p>
             <span className="text-gray-300 font-semibold">Corporate Information:</span> United Fidelity Funding Corp.,
-            NMLS #34381. Principal office: 1300 NW Briarcliff Pkwy #275, Kansas City, MO 64116. Phone: (855) 95-EAGLE.
+            NMLS #34381. Principal office: 1300 NW Briarcliff Pkwy #275, Kansas City, MO 64150. Phone: (855) 95-EAGLE.
             For licensing information, go to{' '}
             <a
               href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381"
@@ -194,7 +194,7 @@ export default function Footer() {
           <div>
             <p className="mb-2">
               <span className="text-gray-300 font-semibold">Texas:</span> United Fidelity Funding Corp., NMLS #34381.
-              1300 NW Briarcliff Pkwy #275, Kansas City, MO 64116.
+              1300 NW Briarcliff Pkwy #275, Kansas City, MO 64150.
             </p>
             <p className="uppercase mb-2">
               CONSUMERS WISHING TO FILE A COMPLAINT AGAINST A COMPANY OR A RESIDENTIAL MORTGAGE LOAN ORIGINATOR SHOULD

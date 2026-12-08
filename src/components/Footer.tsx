@@ -18,7 +18,7 @@ export default function Footer() {
             <div className="text-sm space-y-1">
               <p className="text-white font-semibold">NMLS #34381</p>
               <p>1300 NW Briarcliff Pkwy #275</p>
-              <p>Kansas City, MO 64116</p>
+              <p>Kansas City, MO 64150</p>
               <p className="mt-2">
                 <a href="tel:855-953-2453" className="hover:text-white transition-colors">
                   (855) 95-EAGLE
