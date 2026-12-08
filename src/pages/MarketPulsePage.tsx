@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { APPLY_URL } from '../lib/applyUrl';
 import {
   ArrowLeft, ArrowRight, TrendingDown, TrendingUp, Minus, Clock, Loader2, AlertCircle, RefreshCw,
   Home, DollarSign, Percent, BarChart3, Activity, Users, Building2, ShieldCheck, Info
@@ -367,13 +368,15 @@ export default function MarketPulsePage() {
               <div className="text-center py-4">
                 <h2 className="text-2xl font-bold text-gray-900 mb-3">Ready to see your personalized rate?</h2>
                 <p className="text-gray-600 mb-6">Get a quote based on your actual financial profile in about 3 minutes.</p>
-                <Link
-                  to="/start"
+                <a
+                  href={APPLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-8 py-4 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors group"
                 >
                   Get Started
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
+                </a>
               </div>
             </div>
           ) : null}

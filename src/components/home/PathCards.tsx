@@ -1,26 +1,26 @@
-import { Link } from 'react-router-dom';
 import { Home, RefreshCw, Wallet, ArrowRight } from 'lucide-react';
+import { APPLY_URL } from '../../lib/applyUrl';
 
 const paths = [
   {
     icon: Home,
     title: 'Buy a home',
     description: 'See what you can afford, compare loan types, and get pre-approved.',
-    href: '/start?intent=buy',
+    href: APPLY_URL,
     color: 'bg-brand-50 text-brand-600',
   },
   {
     icon: RefreshCw,
     title: 'Refinance',
     description: 'Lower your rate, shorten your term, or switch from adjustable to fixed.',
-    href: '/start?intent=refi',
+    href: APPLY_URL,
     color: 'bg-success-50 text-success-600',
   },
   {
     icon: Wallet,
     title: 'Cash out',
     description: 'Turn your home equity into cash for renovations, home improvements, and major projects.',
-    href: '/start?intent=equity',
+    href: APPLY_URL,
     color: 'bg-accent-50 text-accent-600',
   },
 ];
@@ -38,9 +38,11 @@ export default function PathCards() {
 
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {paths.map((path) => (
-            <Link
+            <a
               key={path.title}
-              to={path.href}
+              href={path.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group relative bg-white rounded-2xl border border-gray-200 p-8 hover:border-brand-300 hover:shadow-lg transition-all duration-300"
             >
               <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 ${path.color} transition-transform group-hover:scale-110`}>
@@ -52,7 +54,7 @@ export default function PathCards() {
                 <span>Get started</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
-            </Link>
+            </a>
           ))}
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { APPLY_URL } from '../lib/applyUrl';
 
 interface DettCalculator {
   slug: string;
@@ -40,7 +41,7 @@ interface CalculatorsPageProps {
   onNavigate: (page: string) => void;
 }
 
-export default function CalculatorsPage({ onNavigate }: CalculatorsPageProps) {
+export default function CalculatorsPage(_props: CalculatorsPageProps) {
   const categories = [
     {
       name: 'Buying a Home',
@@ -203,12 +204,14 @@ export default function CalculatorsPage({ onNavigate }: CalculatorsPageProps) {
             These calculators provide helpful estimates. When you're ready, our team will help you
             find the perfect mortgage solution for your unique situation.
           </p>
-          <button
-            onClick={() => onNavigate('apply')}
-            className="px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-all"
+          <a
+            href={APPLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-all"
           >
             Start Your Application
-          </button>
+          </a>
         </div>
 
         <div className="mt-8 text-center text-sm text-gray-500">

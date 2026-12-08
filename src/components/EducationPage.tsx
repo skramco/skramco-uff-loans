@@ -1,5 +1,6 @@
 import { BookOpen, TrendingUp, FileText, HelpCircle, CheckCircle } from 'lucide-react';
 import { useState } from 'react';
+import { APPLY_URL } from '../lib/applyUrl';
 
 export default function EducationPage() {
   const [expandedSection, setExpandedSection] = useState<string | null>('process');
@@ -278,9 +279,14 @@ export default function EducationPage() {
             through every step of the home financing process.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-all">
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-all"
+            >
               Start Your Application
-            </button>
+            </a>
             <button className="px-8 py-3 bg-white/10 backdrop-blur-sm text-white font-bold rounded-lg hover:bg-white/20 transition-all border-2 border-white/30">
               Contact Our Team
             </button>

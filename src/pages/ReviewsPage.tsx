@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight, Briefcase, Building2, Landmark, PiggyBank, Shield, UserRound } from 'lucide-react';
+import { APPLY_URL } from '../lib/applyUrl';
 import { borrowerSegments } from '../data/borrowerProducts';
 
 export default function ReviewsPage() {
@@ -77,13 +77,15 @@ export default function ReviewsPage() {
                 Start your scenario and we will match you to options based on goals, documentation, and timeline.
               </p>
             </div>
-            <Link
-              to="/start"
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 bg-brand-600 text-white font-semibold rounded-xl hover:bg-brand-700 transition-colors"
             >
               Start now
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </a>
           </div>
 
           <p className="text-xs text-gray-500">

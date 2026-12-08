@@ -1,4 +1,5 @@
 import { Home, Shield, Award, Users, Building, CheckCircle } from 'lucide-react';
+import { APPLY_URL } from '../lib/applyUrl';
 
 interface ProgramsPageProps {
   onNavigate: (page: string) => void;
@@ -186,12 +187,14 @@ export default function ProgramsPage({ onNavigate }: ProgramsPageProps) {
                       <span className="font-semibold text-gray-900">Best For:</span>{' '}
                       <span className="text-gray-700">{program.bestFor}</span>
                     </div>
-                    <button
-                      onClick={() => onNavigate('apply')}
-                      className="w-full md:w-auto px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 hover:shadow-lg transition-all"
+                    <a
+                      href={APPLY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block w-full md:w-auto text-center px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 hover:shadow-lg transition-all"
                     >
                       Get Started with {program.name}
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -221,12 +224,14 @@ export default function ProgramsPage({ onNavigate }: ProgramsPageProps) {
               application online or connect with our team to discuss your specific situation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={() => onNavigate('apply-new')}
-                className="px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-all"
+              <a
+                href={APPLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-8 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-all"
               >
                 Start Your Application
-              </button>
+              </a>
               <button
                 onClick={() => onNavigate('education')}
                 className="px-8 py-3 bg-white/10 backdrop-blur-sm text-white font-bold rounded-lg hover:bg-white/20 transition-all border-2 border-white/30"

@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Shield, Star, Clock, DollarSign, Home, RefreshCw, Wallet } from 'lucide-react';
+import { APPLY_URL } from '../lib/applyUrl';
 
 interface LandingPageProps {
   intent: 'buy' | 'refi' | 'equity';
@@ -75,13 +75,15 @@ export default function LandingPage({ intent }: LandingPageProps) {
             <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-[1.1]">{c.title}</h1>
             <p className="text-xl text-gray-300 mb-8">{c.subtitle}</p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                to={`/start?intent=${intent}`}
+              <a
+                href={APPLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-gray-900 font-bold text-lg rounded-xl hover:bg-gray-50 transition-all shadow-lg group"
               >
                 Get my options
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              </a>
             </div>
             <div className="flex items-center gap-2 mt-6 text-sm text-gray-400">
               <Shield className="w-4 h-4" />
@@ -122,13 +124,15 @@ export default function LandingPage({ intent }: LandingPageProps) {
         <div className="container-narrow text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Ready to see your options?</h2>
           <p className="text-lg text-gray-600 mb-8">Takes about 3 minutes. No credit pull. No obligation.</p>
-          <Link
-            to={`/start?intent=${intent}`}
+          <a
+            href={APPLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-brand-600 text-white font-bold text-lg rounded-xl hover:bg-brand-700 transition-colors group"
           >
             Get started
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          </a>
         </div>
       </section>
     </div>

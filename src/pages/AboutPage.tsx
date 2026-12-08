@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import { Shield, Eye, Users, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { APPLY_URL } from '../lib/applyUrl';
 import { licensedStateCount } from '../data/stateLicenses';
 
 const values = [
@@ -84,13 +84,15 @@ export default function AboutPage() {
         <div className="container-narrow text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Want to work with us?</h2>
           <p className="text-lg text-gray-600 mb-8">See your personalized options in about 3 minutes.</p>
-          <Link
-            to="/start"
+          <a
+            href={APPLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors group"
           >
             Get started
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          </a>
         </div>
       </section>
     </div>

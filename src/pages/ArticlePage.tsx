@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
+import { APPLY_URL } from '../lib/applyUrl';
 import { ArrowLeft, Clock, BookOpen, ChevronRight, Lightbulb, AlertTriangle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { articles } from '../data/articles';
 import { articleContents, ArticleSection } from '../data/articleContent';
@@ -191,13 +192,15 @@ export default function ArticlePage() {
                 <p className="text-brand-100 mb-6">
                   See your personalized rates and payment options in under 2 minutes.
                 </p>
-                <Link
-                  to="/start"
+                <a
+                  href={APPLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-brand-700 font-bold rounded-xl hover:bg-gray-50 transition-colors shadow-lg"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                </a>
               </div>
             </article>
 

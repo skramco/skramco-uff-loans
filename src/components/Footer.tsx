@@ -1,4 +1,5 @@
 import { licensedStateCount, licensedStateNames } from '../data/stateLicenses';
+import { APPLY_URL } from '../lib/applyUrl';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -32,7 +33,7 @@ export default function Footer() {
               <li><a href="#" className="hover:text-white transition-colors">Loan Programs</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Calculators</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Resources</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Apply Now</a></li>
+              <li><a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Apply Now</a></li>
             </ul>
           </div>
 

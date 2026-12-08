@@ -5,7 +5,6 @@ import { AuthProvider } from './contexts/AuthContext';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
-import StartFlow from './pages/StartFlow';
 import LandingPage from './pages/LandingPage';
 import RatesPage from './pages/RatesPage';
 import CalculatorsPage from './pages/CalculatorsPage';
@@ -18,11 +17,18 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfUsePage from './pages/TermsOfUsePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './components/RegisterPage';
-import ApplicationPage from './components/application/ApplicationPage';
 import MyLoanPage from './pages/MyLoanPage';
 import VestaOpsPage from './pages/internal/VestaOpsPage';
 import MarketPulsePage from './pages/MarketPulsePage';
 import AuthCallbackPage from './pages/AuthCallbackPage';
+import { APPLY_URL } from './lib/applyUrl';
+
+function RedirectToApply() {
+  useEffect(() => {
+    window.location.replace(APPLY_URL);
+  }, []);
+  return null;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -46,11 +52,11 @@ export default function App() {
     <BorrowerSessionProvider>
       <ScrollToTop />
       <Routes>
-        <Route path="/start" element={<StartFlow />} />
+        <Route path="/start" element={<RedirectToApply />} />
         <Route path="/auth/callback" element={<AuthCallbackPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/apply" element={<ApplicationPage />} />
+        <Route path="/apply" element={<RedirectToApply />} />
         <Route path="/dashboard" element={<MyLoanPage />} />
         <Route path="/my-loan" element={<MyLoanPage />} />
         <Route path="/ops/uff-vesta-sync" element={<VestaOpsPage />} />

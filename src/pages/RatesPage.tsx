@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { APPLY_URL } from '../lib/applyUrl';
 import ObmmiBandPicker, { type ObmmiBand } from '../components/rates/ObmmiBandPicker';
 import { ArrowRight, Info, TrendingDown, TrendingUp, Clock, Shield, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 
@@ -262,12 +262,14 @@ export default function RatesPage() {
                               </span>
                             </td>
                             <td className="px-6 py-4">
-                              <Link
-                                to="/start"
+                              <a
+                                href={APPLY_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="text-xs font-semibold text-brand-600 hover:text-brand-700 whitespace-nowrap"
                               >
                                 Personalize
-                              </Link>
+                              </a>
                             </td>
                           </tr>
                         );
@@ -311,13 +313,15 @@ export default function RatesPage() {
           <div className="text-center">
             <h2 className="text-2xl font-bold text-gray-900 mb-3">Want your actual rate?</h2>
             <p className="text-gray-600 mb-6">Get a personalized quote in about 3 minutes. No credit impact.</p>
-            <Link
-              to="/start"
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors group"
             >
               Personalize my rate
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
