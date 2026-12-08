@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { APPLY_URL } from '../../lib/applyUrl';
 import { Menu, X, Phone } from 'lucide-react';
 
 const navLinks = [
@@ -73,12 +74,14 @@ export default function Header() {
             >
               Sign in
             </Link>
-            <Link
-              to="/start"
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-sm font-semibold px-5 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors shadow-sm"
             >
               Get started
-            </Link>
+            </a>
           </div>
 
           <button
@@ -113,12 +116,14 @@ export default function Header() {
             >
               Sign in
             </Link>
-            <Link
-              to="/start"
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="block text-center px-4 py-3 text-sm font-semibold bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors"
             >
               Get started
-            </Link>
+            </a>
             <a
               href="tel:855-953-2453"
               className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-500"

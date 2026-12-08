@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Users, Shield, TrendingUp, Clock, Award, Heart, ArrowRight } from 'lucide-react';
+import { APPLY_URL } from '../lib/applyUrl';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -117,13 +118,15 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <button
-                onClick={() => onNavigate('apply')}
+              <a
+                href={APPLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-8 py-4 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 hover:shadow-2xl transition-all flex items-center space-x-2 group"
               >
                 <span>Start Your Application</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
               <button
                 onClick={() => onNavigate('calculators')}
                 className="px-8 py-4 bg-white/10 backdrop-blur-sm text-white font-bold rounded-lg hover:bg-white/20 transition-all border-2 border-white/30"
@@ -234,13 +237,15 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <p className="text-xl text-gray-200 mb-8">
             We hear you, we believe in you, and we're ready to rise above all challenges to ensure your dreams become reality.
           </p>
-          <button
-            onClick={() => onNavigate('apply')}
+          <a
+            href={APPLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-10 py-4 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 hover:shadow-2xl transition-all inline-flex items-center space-x-2 group"
           >
             <span>Get Started Today</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </a>
         </div>
       </section>
     </div>

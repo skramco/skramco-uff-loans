@@ -1,5 +1,6 @@
 import { Home, Calculator, BookOpen, FileText, Menu, X, LogIn } from 'lucide-react';
 import { useState } from 'react';
+import { APPLY_URL } from '../lib/applyUrl';
 
 interface NavigationProps {
   currentPage: string;
@@ -53,12 +54,14 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
               <LogIn className="w-4 h-4" />
               <span className="font-medium">Borrower Login</span>
             </a>
-            <button
-              onClick={() => onNavigate('apply')}
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="ml-4 px-6 py-2 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 hover:shadow-lg transition-all"
             >
               Get Started
-            </button>
+            </a>
           </div>
 
           <button
@@ -100,15 +103,15 @@ export default function Navigation({ currentPage, onNavigate }: NavigationProps)
               <LogIn className="w-4 h-4" />
               <span className="font-medium">Borrower Login</span>
             </a>
-            <button
-              onClick={() => {
-                onNavigate('apply');
-                setMobileMenuOpen(false);
-              }}
-              className="w-full px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 hover:shadow-lg transition-all"
+            <a
+              href={APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-center px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 hover:shadow-lg transition-all"
             >
               Get Started
-            </button>
+            </a>
           </div>
         </div>
       )}

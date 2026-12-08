@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { ExternalLink, ArrowRight } from 'lucide-react';
+import { APPLY_URL } from '../lib/applyUrl';
 
 interface DettCalculator {
   slug: string;
@@ -120,13 +120,15 @@ export default function CalculatorsPage() {
           <p className="text-lg text-gray-600 mb-8">
             Calculators give estimates. Get a personalized quote with exact numbers in about 3 minutes.
           </p>
-          <Link
-            to="/start"
+          <a
+            href={APPLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition-colors group"
           >
             Get my options
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          </a>
           <p className="mt-6 text-xs text-gray-400">
             Calculators provided by{' '}
             <a href="https://dett.io" target="_blank" rel="noopener noreferrer" className="text-brand-500 hover:underline inline-flex items-center gap-0.5">

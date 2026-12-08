@@ -5,6 +5,7 @@ import ComplianceFooter from '../components/layout/ComplianceFooter';
 import { borrowerLogin } from '../services/vestaService';
 import { useBorrowerSession } from '../contexts/BorrowerSessionContext';
 import { useAuth } from '../contexts/AuthContext';
+import { APPLY_URL } from '../lib/applyUrl';
 
 type LoginTab = 'email' | 'loan';
 type VerifyMethod = 'zip' | 'phone';
@@ -318,9 +319,9 @@ export default function LoginPage() {
 
             <div className="mt-6 pt-5 border-t border-gray-100 text-center text-sm text-gray-500">
               New borrower?{' '}
-              <Link to="/start" className="text-brand-600 font-medium hover:text-brand-700">
+              <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="text-brand-600 font-medium hover:text-brand-700">
                 Start your application
-              </Link>
+              </a>
             </div>
           </div>
 
