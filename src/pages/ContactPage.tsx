@@ -43,7 +43,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-semibold text-gray-900">1300 NW Briarcliff Pkwy #275</p>
-                      <p className="text-sm text-gray-500">Kansas City, MO 64116</p>
+                      <p className="text-sm text-gray-500">Kansas City, MO 64150</p>
                     </div>
                   </div>
                 </div>

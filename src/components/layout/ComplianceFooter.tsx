@@ -12,7 +12,7 @@ export default function ComplianceFooter({ className = '' }: { className?: strin
         <div className="text-[10px] leading-relaxed text-gray-400 space-y-2.5">
           <p>
             United Fidelity Funding Corp., NMLS #34381. Principal office: 1300 NW Briarcliff Pkwy #275,
-            Kansas City, MO 64116. Phone: (855) 95-EAGLE. For licensing information, go to{' '}
+            Kansas City, MO 64150. Phone: (855) 95-EAGLE. For licensing information, go to{' '}
             <a
               href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/34381"
               target="_blank"

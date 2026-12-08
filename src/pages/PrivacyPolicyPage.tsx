@@ -1,4 +1,4 @@
-const LICENSED_STATES = 'AL, AZ, AR, CA, CO, FL, GA, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, NE, NV, NH, NJ, NM, NC, ND, OH, OK, OR, PA, SC, SD, TN, TX, VA, WA, WI';
+const LICENSED_STATES = 'AL, AZ, AR, CA, CO, CT, FL, GA, ID, IL, IN, IA, KS, KY, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NC, ND, OH, OK, OR, PA, SC, SD, TN, TX, VA, WA, WI';
 
 const LAST_UPDATED = 'April 1, 2026';
 
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
             <p>
               United Fidelity Funding Corp., NMLS #34381, is an independent mortgage banker licensed in the
               following states: {LICENSED_STATES}. Our principal office is 1300 NW Briarcliff Pkwy #275,
-              Kansas City, MO 64116.
+              Kansas City, MO 64150.
             </p>
           </div>
 
@@ -163,7 +163,7 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-3">Contact Us</h2>
             <p>
               United Fidelity Funding Corp.<br />
-              1300 NW Briarcliff Pkwy #275, Kansas City, MO 64116<br />
+              1300 NW Briarcliff Pkwy #275, Kansas City, MO 64150<br />
               Phone: (855) 95-EAGLE<br />
               Email:{' '}
               <a href="mailto:compliance@uff.loans" className="text-brand-600 hover:text-brand-700 underline">

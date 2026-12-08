@@ -16,7 +16,7 @@ export const UFF_EMAIL = {
   font: "Arial, Helvetica, sans-serif",
   companyName: "United Fidelity Funding",
   nmls: "34381",
-  address: "1300 NW Briarcliff Pkwy #275, Kansas City, MO 64116",
+  address: "1300 NW Briarcliff Pkwy #275, Kansas City, MO 64150",
   phone: "(855) 95-EAGLE",
   phoneTel: "+18559532453",
   supportEmail: "support@uff.pro",

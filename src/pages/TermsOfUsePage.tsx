@@ -154,7 +154,7 @@ export default function TermsOfUsePage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-3">Contact Information</h2>
             <p>
               United Fidelity Funding Corp.<br />
-              1300 NW Briarcliff Pkwy #275, Kansas City, MO 64116<br />
+              1300 NW Briarcliff Pkwy #275, Kansas City, MO 64150<br />
               Phone: (855) 95-EAGLE<br />
               Email:{' '}
               <a href="mailto:compliance@uff.loans" className="text-brand-600 hover:text-brand-700 underline">
