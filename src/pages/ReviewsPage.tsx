@@ -1,4 +1,4 @@
-import { ArrowRight, Briefcase, Building2, Landmark, PiggyBank, Shield, UserRound } from 'lucide-react';
+import { ArrowRight, Briefcase, Building2, FileText, Landmark, PiggyBank, Shield, UserRound } from 'lucide-react';
 import { APPLY_URL } from '../lib/applyUrl';
 import { borrowerSegments } from '../data/borrowerProducts';
 
@@ -6,6 +6,7 @@ export default function ReviewsPage() {
   const iconMap = {
     'Wage Earners': Briefcase,
     'Self-Employed': Building2,
+    'ITIN and Foreign National Borrowers': FileText,
     Veterans: Shield,
     'First Time Homebuyers': UserRound,
     Investors: Landmark,

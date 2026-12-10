@@ -33,14 +33,6 @@ export const articles: Article[] = [
     image: 'https://images.pexels.com/photos/6694543/pexels-photo-6694543.jpeg?auto=compress&cs=tinysrgb&w=600',
   },
   {
-    slug: 'fixed-vs-adjustable',
-    title: 'Fixed vs. Adjustable Rate: Which Is Right for You?',
-    excerpt: 'A side-by-side comparison that helps you pick the structure that fits your timeline.',
-    category: 'Rates',
-    readTime: '5 min',
-    image: 'https://images.pexels.com/photos/7821487/pexels-photo-7821487.jpeg?auto=compress&cs=tinysrgb&w=600',
-  },
-  {
     slug: 'down-payment-strategies',
     title: 'Down Payment Strategies Beyond the 20% Myth',
     excerpt: 'Low- and no-down-payment options that might save you more than you think.',

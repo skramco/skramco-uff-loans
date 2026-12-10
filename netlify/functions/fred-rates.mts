@@ -27,10 +27,9 @@ export default async (_req: Request, _context: Context) => {
   }
 
   try {
-    const [m30, m15, m5, obmmi] = await Promise.all([
+    const [m30, m15, obmmi] = await Promise.all([
       fetchFredSeries("MORTGAGE30US", apiKey),
       fetchFredSeries("MORTGAGE15US", apiKey),
-      fetchFredSeries("MORTGAGE5US", apiKey),
       fetchAllObmmi(apiKey),
     ]);
 
@@ -39,7 +38,6 @@ export default async (_req: Request, _context: Context) => {
       {
         MORTGAGE30US: m30,
         MORTGAGE15US: m15,
-        MORTGAGE5US: m5,
       },
       fetchedAt,
     );

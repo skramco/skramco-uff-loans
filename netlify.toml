@@ -10,6 +10,13 @@
   to = "/.netlify/functions/send-rate-flow-summary"
   status = 200
 
+# Specific rule before the SPA fallback. public/_redirects is applied first and
+# also lists this 301 ahead of its catch-all, so the fallback cannot swallow it.
+[[redirects]]
+  from = "/learn/fixed-vs-adjustable"
+  to = "/learn"
+  status = 301
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

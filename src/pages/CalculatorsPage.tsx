@@ -69,7 +69,6 @@ const categories = [
   {
     name: 'Rate & Structure',
     calculators: [
-      { slug: 'arm-vs-fixed', title: 'ARM vs Fixed Rate', description: 'Compare adjustable and fixed rates over your time horizon.' },
       { slug: 'points-buydown', title: 'Points & Buydown', description: 'See if buying points saves money over the life of your loan.' },
       { slug: 'interest-sensitivity', title: 'Rate Sensitivity', description: 'See how rate changes impact your payment and total cost.' },
     ],

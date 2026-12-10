@@ -81,6 +81,24 @@ export const borrowerSegments: BorrowerSegment[] = [
     ],
   },
   {
+    slug: 'itin-and-foreign-national',
+    title: 'ITIN and Foreign National Borrowers',
+    summary:
+      'Borrowers who use an Individual Taxpayer Identification Number can review primary-home purchase and refinance options here. Foreign national investment-property financing is listed with investor products. Documentation and eligibility vary by program.',
+    products: [
+      {
+        name: 'ITIN Home Loan',
+        description:
+          'For borrowers who file taxes with an Individual Taxpayer Identification Number and want to buy or refinance a primary home.',
+        highlights: [
+          'Alternative documentation paths',
+          'Not tied to a Social Security number',
+          'Primary home purchase and refinance options',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'veterans',
     title: 'Veterans',
     summary: 'Military households often benefit from specialized purchase and refinance strategies.',
@@ -129,15 +147,6 @@ export const borrowerSegments: BorrowerSegment[] = [
         ],
       },
       {
-        name: 'Down Payment Assistance Pairing',
-        description: 'Combines eligible assistance resources with a primary mortgage structure.',
-        highlights: [
-          'City, county, or state DPA review',
-          'Grant/second-lien coordination support',
-          'Aims to reduce cash needed at closing',
-        ],
-      },
-      {
         name: 'Starter Home Payment Buydown',
         description: 'Temporary buydown options to ease early-year monthly payment pressure.',
         highlights: [
@@ -160,6 +169,16 @@ export const borrowerSegments: BorrowerSegment[] = [
           'Property cash-flow focused underwriting',
           'Commonly used for long-term rentals',
           'Supports scaled portfolio planning',
+        ],
+      },
+      {
+        name: 'Foreign National DSCR Loan',
+        description:
+          'Finance U.S. investment property based on rental cash flow. Documentation and eligibility vary by program.',
+        highlights: [
+          'Property cash-flow focused underwriting',
+          'Available to foreign national borrowers',
+          'Documentation and eligibility vary by program',
         ],
       },
       {
@@ -188,12 +207,22 @@ export const borrowerSegments: BorrowerSegment[] = [
     summary: 'Alternative qualification methods for borrowers with significant assets and complex income profiles.',
     products: [
       {
-        name: 'Asset Depletion Mortgage',
-        description: 'Qualifies using liquid and eligible investment assets in place of traditional income.',
+        name: 'Asset Utilization (Depletion) Mortgage',
+        description: 'Uses liquid and eligible investment assets in place of traditional income documentation.',
         highlights: [
           'Designed for asset-rich borrowers',
           'Can reduce reliance on tax-return income',
           'Strong fit for retirees and liquidity-focused clients',
+        ],
+      },
+      {
+        name: 'No Ratio Mortgage',
+        description:
+          'A path that considers eligible assets rather than a traditional income and debt-to-income review. Documentation and eligibility vary by program.',
+        highlights: [
+          'No income or DTI calculation',
+          'Designed for borrowers with significant eligible assets',
+          'Often considered by retirees and liquidity-focused borrowers',
         ],
       },
       {

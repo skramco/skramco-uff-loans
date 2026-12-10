@@ -122,11 +122,6 @@ export default function CalculatorsPage(_props: CalculatorsPageProps) {
       name: 'Rate & Structure',
       calculators: [
         {
-          slug: 'arm-vs-fixed',
-          title: 'ARM vs Fixed Rate',
-          description: 'Compare adjustable-rate and fixed-rate mortgages side by side over your expected time horizon.',
-        },
-        {
           slug: 'points-buydown',
           title: 'Points & Buydown',
           description: 'See if buying points to lower your rate saves money over the life of your loan.',

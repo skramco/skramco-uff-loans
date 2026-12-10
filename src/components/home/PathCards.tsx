@@ -12,7 +12,7 @@ const paths = [
   {
     icon: RefreshCw,
     title: 'Refinance',
-    description: 'Lower your rate, shorten your term, or switch from adjustable to fixed.',
+    description: 'Lower your rate or shorten your term.',
     href: APPLY_URL,
     color: 'bg-success-50 text-success-600',
   },
