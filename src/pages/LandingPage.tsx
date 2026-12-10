@@ -13,7 +13,7 @@ const config = {
     hero: 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1920',
     benefits: [
       'See your purchasing power in minutes, not days',
-      'Compare 30-year fixed, 15-year, ARM, FHA, and VA side by side',
+      'Compare 30-year fixed, 15-year, FHA, and VA side by side',
       'Get a clear cash-to-close estimate with every assumption visible',
       'Pre-approval letter ready when you find the right home',
     ],

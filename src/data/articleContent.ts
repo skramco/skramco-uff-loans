@@ -138,7 +138,7 @@ export const articleContents: Record<string, ArticleContent> = {
       'A 0.25% difference in rate can mean tens of thousands of dollars over the life of the loan.',
       'Shopping multiple lenders can save you thousands -- even small rate differences compound.',
     ],
-    relatedSlugs: ['fixed-vs-adjustable', 'credit-score-mortgage', 'refinance-breakeven'],
+    relatedSlugs: ['fha-va-conventional', 'credit-score-mortgage', 'refinance-breakeven'],
     sections: [
       {
         content: 'Mortgage rates affect every homebuyer and homeowner, yet most people have only a vague understanding of how they work. This guide breaks down what drives rates, what determines your personal rate, and how to get the best one possible.',
@@ -174,77 +174,30 @@ export const articleContents: Record<string, ArticleContent> = {
     ],
   },
 
-  'fixed-vs-adjustable': {
-    slug: 'fixed-vs-adjustable',
-    keyTakeaways: [
-      'Fixed-rate mortgages offer payment predictability for the entire loan term.',
-      'ARMs start with lower rates but can adjust upward after the initial period.',
-      'If you plan to move or refinance within 5-7 years, an ARM might save you money.',
-      'If you plan to stay long-term, a fixed rate provides certainty.',
-      'Understand ARM caps -- they limit how much your rate can change per adjustment and over the loan\'s life.',
-    ],
-    relatedSlugs: ['understanding-mortgage-rates', 'refinance-breakeven', 'fha-va-conventional'],
-    sections: [
-      {
-        content: 'Choosing between a fixed-rate and adjustable-rate mortgage is one of the most consequential decisions in the home buying process. Neither is universally better -- the right choice depends on your timeline, risk tolerance, and financial situation. This guide gives you the tools to decide.',
-      },
-      {
-        heading: 'Fixed-Rate Mortgages: The Predictable Choice',
-        content: 'With a fixed-rate mortgage, your interest rate stays the same for the entire loan term -- typically 15 or 30 years. Your principal and interest payment never changes.\n\nThis predictability is the primary advantage. You know exactly what you will pay every month for the next 15 or 30 years (property taxes and insurance can still change, but the loan payment itself is locked). This makes budgeting straightforward and eliminates the risk of rising rates.\n\n30-year fixed is the most popular mortgage in America for good reason. It provides the lowest monthly payment of any fixed-rate option, giving you flexibility in your monthly budget. The downside is you pay more interest over the life of the loan.\n\n15-year fixed offers a lower interest rate (typically 0.5-0.75% less) and dramatically reduces total interest paid. But the monthly payment is significantly higher. On a $350,000 loan at 6.5% (30-year) vs. 5.875% (15-year), the monthly P&I is $2,212 vs. $2,932 -- $720 more per month, but you save roughly $217,000 in total interest.',
-      },
-      {
-        heading: 'Adjustable-Rate Mortgages (ARMs): The Calculated Bet',
-        content: 'An ARM offers a lower initial rate for a fixed period (usually 5, 7, or 10 years), then adjusts periodically based on a market index.\n\nA "5/6 ARM" means the rate is fixed for 5 years, then adjusts every 6 months. A "7/1 ARM" is fixed for 7 years, adjusting annually. The initial rate is typically 0.5-1% lower than a comparable 30-year fixed rate.\n\nAfter the initial period, your rate adjusts based on an index (commonly SOFR -- the Secured Overnight Financing Rate) plus a margin (the lender\'s markup, usually 2-3%). If SOFR is 4.5% and your margin is 2.5%, your rate would adjust to 7.0%.\n\nARM caps protect you from extreme adjustments. A typical cap structure of 2/1/5 means: the rate can increase no more than 2% at the first adjustment, no more than 1% at subsequent adjustments, and no more than 5% over the life of the loan. So if your initial rate is 5.5%, it can never exceed 10.5%.',
-      },
-      {
-        type: 'comparison',
-        heading: 'Side-by-Side: $350,000 Loan',
-        content: 'Comparing a 30-year fixed at 6.5% vs. a 7/1 ARM starting at 5.75%:\n\nMonthly P&I (Year 1-7): Fixed = $2,212 | ARM = $2,042 | ARM saves $170/month\nTotal paid in first 7 years: Fixed = $185,808 | ARM = $171,528 | ARM saves $14,280\n\nIf you sell or refinance within 7 years, the ARM clearly wins. But if you keep the ARM past year 7 and rates have risen, your payment could jump significantly. At the 2% initial cap, your rate could go to 7.75% in year 8, pushing your payment to $2,480 -- $268 more than the fixed option.\n\nThe key question: will you be in this home, with this mortgage, past the initial fixed period?',
-      },
-      {
-        heading: 'When a Fixed Rate Makes More Sense',
-        content: 'Choose fixed if you are buying your "forever home" or plan to stay at least 10+ years. Choose fixed if you value payment predictability and do not want to worry about rate movements. Choose fixed if current rates are historically reasonable and you want to lock them in. Choose fixed if your budget is tight and you cannot absorb potential payment increases.',
-      },
-      {
-        heading: 'When an ARM Makes More Sense',
-        content: 'Choose an ARM if you are confident you will sell or refinance before the fixed period ends (job relocation, growing family, etc.). Choose an ARM if you want to maximize purchasing power -- the lower initial rate qualifies you for a slightly larger loan. Choose an ARM if you have strong cash reserves and can handle potential payment increases. Choose an ARM if current fixed rates are unusually high and you expect them to decline.',
-      },
-      {
-        type: 'warning',
-        content: 'Never choose an ARM solely because you cannot afford the fixed-rate payment on the home you want. If you can only afford the home with an ARM\'s lower initial payment, you are taking on significant risk. Buy a less expensive home with a fixed rate instead.',
-      },
-    ],
-  },
-
   'down-payment-strategies': {
     slug: 'down-payment-strategies',
     keyTakeaways: [
-      '20% down is not required -- many programs accept 3-5% or even 0%.',
+      '20% down is not required -- many loan options accept 3-5% or even 0%.',
       'PMI is not permanent. It goes away once you reach 20% equity.',
-      'Down payment assistance programs exist in every state -- check your eligibility.',
       'Gift funds from family are allowed for most loan types with proper documentation.',
       'The "right" down payment depends on your cash reserves, loan type, and monthly budget comfort.',
     ],
     relatedSlugs: ['first-time-homebuyer-guide', 'how-much-house-can-i-afford', 'fha-va-conventional'],
     sections: [
       {
-        content: 'The idea that you need 20% down to buy a home is one of the most persistent myths in real estate. While putting 20% down has advantages, there are legitimate, well-established programs that require far less. This guide breaks down your real options.',
+        content: 'The idea that you need 20% down to buy a home is one of the most persistent myths in real estate. While putting 20% down has advantages, established loan options require far less. This guide breaks down your real options.',
       },
       {
         heading: 'The 20% Myth: Where It Came From',
-        content: 'The 20% figure became a benchmark because it is the threshold for avoiding private mortgage insurance (PMI) on conventional loans. Before the housing programs of the last several decades expanded, large down payments were standard.\n\nToday, the average first-time homebuyer puts down about 6-7%. Many put down 3% or less. The key is understanding the trade-offs, not chasing an arbitrary number.',
+        content: 'The 20% figure became a benchmark because it is the threshold for avoiding private mortgage insurance (PMI) on conventional loans. Before low-down-payment loans became widely available, large down payments were standard.\n\nToday, the average first-time homebuyer puts down about 6-7%. Many put down 3% or less. The key is understanding the trade-offs, not chasing an arbitrary number.',
       },
       {
         heading: 'Low and No Down Payment Options',
-        content: 'Conventional loans with 3% down are available through programs like Fannie Mae HomeReady and Freddie Mac Home Possible for borrowers earning at or below 80% of area median income. Standard conventional loans allow 5% down for most borrowers.\n\nFHA loans require just 3.5% down with a credit score of 580 or higher. FHA loans also have more flexible qualifying criteria, making them popular with first-time buyers. The trade-off is mandatory mortgage insurance for the life of the loan (unless you refinance to a conventional loan later).\n\nVA loans offer 0% down for eligible veterans, active-duty service members, and surviving spouses. VA loans have no monthly mortgage insurance, though there is an upfront funding fee (which can be rolled into the loan). This is often the best deal in mortgage lending.\n\nUSDA loans also offer 0% down for homes in designated rural and suburban areas. Income limits apply, but the geographic eligibility is broader than most people expect.',
+        content: 'Conventional loans with 3% down are available, including Fannie Mae HomeReady and Freddie Mac Home Possible for borrowers earning at or below 80% of area median income. Standard conventional loans allow 5% down for most borrowers.\n\nFHA loans require just 3.5% down with a credit score of 580 or higher. FHA loans also have more flexible qualifying criteria, making them popular with first-time buyers. The trade-off is mandatory mortgage insurance for the life of the loan (unless you refinance to a conventional loan later).\n\nVA loans offer 0% down for eligible veterans, active-duty service members, and surviving spouses. VA loans have no monthly mortgage insurance, though there is an upfront funding fee (which can be rolled into the loan). This is often the best deal in mortgage lending.\n\nUSDA loans also offer 0% down for homes in designated rural and suburban areas. Income limits apply, but the geographic eligibility is broader than most people expect.',
       },
       {
         type: 'callout',
         content: 'PMI on a conventional loan typically costs $50-$200 per month per $100,000 borrowed. On a $300,000 loan with 5% down, expect to pay around $130-$175/month. But PMI is temporary -- it cancels automatically when your loan balance reaches 78% of the original home value, or you can request cancellation at 80%.',
-      },
-      {
-        heading: 'Down Payment Assistance Programs',
-        content: 'Every state has down payment assistance (DPA) programs, and many cities and counties offer additional help. These programs come in several forms:\n\nGrants are free money that does not need to be repaid. They are typically targeted at first-time buyers, low-to-moderate income households, or specific professions (teachers, first responders, healthcare workers).\n\nForgivable loans are second mortgages that are forgiven after you live in the home for a specified period (usually 5-10 years). If you sell before then, you repay the assistance.\n\nDeferred-payment loans require no monthly payments. They are repaid when you sell, refinance, or pay off the first mortgage.\n\nMatched savings programs (IDAs) match your savings deposits dollar-for-dollar or more, helping you build a down payment faster.\n\nYour loan officer can help you identify which programs you qualify for in your area.',
       },
       {
         heading: 'Using Gift Funds',

@@ -18,8 +18,6 @@ export const RATE_SPREADS: Record<string, RateProductConfig> = {
   '20yr_fixed':  { base: 'MORTGAGE30US', spread: -0.375, term: 240, label: '20-Year Fixed', pmmsDirect: false },
   '15yr_fixed':  { base: 'MORTGAGE15US', spread: -0.125, term: 180, label: '15-Year Fixed', pmmsDirect: true },
   '10yr_fixed':  { base: 'MORTGAGE15US', spread: -0.250, term: 120, label: '10-Year Fixed', pmmsDirect: false },
-  '7_1_arm':     { base: 'MORTGAGE30US', spread: -0.500, term: 360, label: '7/1 ARM', pmmsDirect: false },
-  '5_1_arm':     { base: 'MORTGAGE5US',  spread:  0.000, term: 360, label: '5/1 ARM', pmmsDirect: false, requiresSeries: 'MORTGAGE5US' },
   'fha_30yr':    { base: 'MORTGAGE30US', spread: -0.500, term: 360, label: 'FHA 30-Year', pmmsDirect: false },
   'va_30yr':     { base: 'MORTGAGE30US', spread: -0.625, term: 360, label: 'VA 30-Year', pmmsDirect: false },
 };

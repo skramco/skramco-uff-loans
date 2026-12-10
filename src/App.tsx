@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { BorrowerSessionProvider } from './contexts/BorrowerSessionContext';
 import { AuthProvider } from './contexts/AuthContext';
@@ -69,6 +69,7 @@ export default function App() {
         <Route path="/calculators" element={<PublicLayout><CalculatorsPage /></PublicLayout>} />
         <Route path="/learn" element={<PublicLayout><LearnPage /></PublicLayout>} />
         <Route path="/learn/market-pulse" element={<PublicLayout><MarketPulsePage /></PublicLayout>} />
+        <Route path="/learn/fixed-vs-adjustable" element={<Navigate to="/learn" replace />} />
         <Route path="/learn/:slug" element={<PublicLayout><ArticlePage /></PublicLayout>} />
         <Route path="/products" element={<PublicLayout><ReviewsPage /></PublicLayout>} />
         <Route path="/reviews" element={<PublicLayout><ReviewsPage /></PublicLayout>} />

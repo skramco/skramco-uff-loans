@@ -88,10 +88,9 @@ export default defineConfig(({ mode }) => {
                 return { current: last.value, previous: prev.value, date: last.date };
               };
 
-              const [d30, d15, d5, obmmi] = await Promise.all([
+              const [d30, d15, obmmi] = await Promise.all([
                 fetchFred('MORTGAGE30US', apiKey),
                 fetchFred('MORTGAGE15US', apiKey),
-                fetchFred('MORTGAGE5US', apiKey),
                 fetchAllObmmi(apiKey),
               ]);
 
@@ -100,7 +99,6 @@ export default defineConfig(({ mode }) => {
                 {
                   MORTGAGE30US: toObservation(d30),
                   MORTGAGE15US: toObservation(d15),
-                  MORTGAGE5US: toObservation(d5),
                 },
                 fetchedAt,
               );
